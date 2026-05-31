@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SES Flood Notification System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>SES Flood Notification System</h1>
+  </header>
+
+  <main class="dashboard">
+    <section class="status-strip" aria-label="System status">
+      <div class="status-item alert">
+        <div class="icon danger">!</div>
+        <div>
+          <p class="meta">Alert Level</p>
+          <h2>Severe</h2>
+          <p class="sub">Last updated: 11th May 2026, 14:23</p>
+        </div>
+      </div>
+
+      <div class="status-item">
+        <div class="icon navy diagonal"></div>
+        <div>
+          <p class="meta">Primary Direction</p>
+          <h3>North-East</h3>
+        </div>
+      </div>
+
+      <div class="status-item">
+        <div class="icon orange bridge"></div>
+        <div>
+          <p class="meta">Highest Priority</p>
+          <h3>Flemington Bridge</h3>
+        </div>
+      </div>
+
+      <div class="status-item">
+        <div class="icon blue team"></div>
+        <div>
+          <p class="meta">Recommended Action</p>
+          <h3>Dispatch SES team</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel map-panel">
+        <h2 class="panel-title">Flood Situation Map (Maribyrnong Area)</h2>
+        <div class="map-workspace">
+          <div class="map-shell">
+            <img id="flood-map-image" src="assets/flood-map.png" alt="Flood severity map for Maribyrnong area">
+            <span class="pin pin-1">1</span>
+            <span class="pin pin-2">2</span>
+            <span class="pin pin-3">3</span>
+            <span class="pin pin-4">4</span>
+            <div class="map-label label-1">
+              <strong>Flemington Bridge</strong>
+              <span>Severe &middot; 2.8m &middot; Rising Fast</span>
+            </div>
+            <div class="map-label label-2">
+              <strong>Upstream Park</strong>
+              <span>High &middot; 2.2m &middot; Rising</span>
+            </div>
+            <div class="map-label label-3">
+              <strong>Riverside Rd</strong>
+              <span>Moderate &middot; 1.7m &middot; Stable</span>
+            </div>
+            <div class="map-label label-4">
+              <strong>Maribyrnong River</strong>
+              <span>Low &middot; 1.3m &middot; Falling</span>
+            </div>
+          </div>
+
+          <aside class="filter-panel" aria-label="Map filter controls">
+            <div class="filter-header">
+              <div>
+                <h3>Map Filter</h3>
+                <p>Active layers: 6</p>
+              </div>
+              <span class="live-dot">Live</span>
+            </div>
+
+            <section class="filter-group">
+              <h4>Warning Layers</h4>
+              <label class="filter-option"><input type="checkbox" checked><span>Flood warning zones</span></label>
+              <label class="filter-option"><input type="checkbox" checked><span>River level sensors</span></label>
+              <label class="filter-option"><input type="checkbox" checked><span>Road closure risk</span></label>
+              <label class="filter-option"><input type="checkbox"><span>Evacuation routes</span></label>
+              <label class="filter-option"><input type="checkbox" checked><span>Shelter availability</span></label>
+            </section>
+
+            <section class="filter-group">
+              <div class="group-title-row">
+                <h4>Severity</h4>
+                <span>4 levels</span>
+              </div>
+              <div class="severity-grid">
+                <button class="severity severe"><span></span>Severe</button>
+                <button class="severity high"><span></span>High</button>
+                <button class="severity moderate"><span></span>Moderate</button>
+                <button class="severity low"><span></span>Low</button>
+              </div>
+            </section>
+
+            <section class="filter-group map-alerts">
+              <div class="group-title-row">
+                <h4>Map Alerts</h4>
+                <span>Shown on map</span>
+              </div>
+              <article class="alert-card severe">
+                <span class="alert-index">1</span>
+                <div>
+                  <strong>Flemington Bridge</strong>
+                  <p>Severe &middot; 2.8m &middot; Rising Fast</p>
+                </div>
+              </article>
+              <article class="alert-card high">
+                <span class="alert-index">2</span>
+                <div>
+                  <strong>Upstream Park</strong>
+                  <p>High &middot; 2.2m &middot; Rising</p>
+                </div>
+              </article>
+              <article class="alert-card moderate">
+                <span class="alert-index">3</span>
+                <div>
+                  <strong>Riverside Rd</strong>
+                  <p>Moderate &middot; 1.7m &middot; Stable</p>
+                </div>
+              </article>
+              <article class="alert-card low">
+                <span class="alert-index">4</span>
+                <div>
+                  <strong>Maribyrnong River</strong>
+                  <p>Low &middot; 1.3m &middot; Falling</p>
+                </div>
+              </article>
+            </section>
+
+            <section class="filter-group">
+              <h4>Forecast Window</h4>
+              <select>
+                <option>Now</option>
+                <option>1 hour</option>
+                <option>2 hour</option>
+                <option>3 hour</option>
+              </select>
+            </section>
+
+            <section class="filter-group display-options">
+              <h4>Display Options</h4>
+              <label><input type="checkbox" checked> Labels</label>
+              <label><input type="checkbox" checked> Flow arrows</label>
+              <label><input type="checkbox"> Terrain contour emphasis</label>
+            </section>
+
+            <div class="filter-summary">
+              <div>
+                <span>Visible alerts</span>
+                <strong>4</strong>
+              </div>
+              <div>
+                <span>Last refresh</span>
+                <strong>14:23</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <article class="panel priority-panel">
+        <h2 class="panel-title">Priority Alert List</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Area</th>
+              <th>Severity</th>
+              <th>Water Level</th>
+              <th>Trend</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Flemington Bridge</td>
+              <td><span class="tag severe">Severe</span></td>
+              <td>2.8m</td>
+              <td>Rising Fast</td>
+              <td><button class="table-btn">Dispatch</button></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Upstream Park</td>
+              <td><span class="tag high">High</span></td>
+              <td>2.2m</td>
+              <td>Rising</td>
+              <td><button class="table-btn">Monitor</button></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Riverside Rd</td>
+              <td><span class="tag moderate">Moderate</span></td>
+              <td>1.7m</td>
+              <td>Stable</td>
+              <td><button class="table-btn">Monitor</button></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Maribyrnong River</td>
+              <td><span class="tag low">Low</span></td>
+              <td>1.3m</td>
+              <td>Falling</td>
+              <td><button class="table-btn">Monitor</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="panel details-panel">
+        <h2 class="panel-title">Selected Area Details (Click on Area or Select from List)</h2>
+        <div class="details-card">
+          <div>
+            <h3>Flemington Bridge</h3>
+            <dl>
+              <dt>Current Water Level</dt>
+              <dd>2.8m</dd>
+              <dt>Rise Rate</dt>
+              <dd class="danger-text">+0.6m / 30min</dd>
+              <dt>Est. Time to Danger Level</dt>
+              <dd>~45 min</dd>
+              <dt>Sensor Reliability</dt>
+              <dd class="success-text">98%</dd>
+            </dl>
+          </div>
+          <div>
+            <dl>
+              <dt>Level 30min ago</dt>
+              <dd>2.2m</dd>
+              <dt>Trend</dt>
+              <dd class="danger-text">Rising Fast</dd>
+              <dt>Nearest Shelter</dt>
+              <dd>Community Centre, 2.3km</dd>
+              <dt>Suggested Action</dt>
+              <dd><button class="dispatch-btn">Dispatch Team Now</button></dd>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel feed-panel">
+        <h2 class="panel-title">Sensor Alert Feed (Latest)</h2>
+        <ul class="feed-list">
+          <li><time>14:20</time> Sensor S-003: Water level increased 0.3m in 10 minutes (Flemington Bridge)</li>
+          <li><time>14:15</time> Rapid water rise detected upstream (Moonee Ponds)</li>
+          <li><time>14:12</time> Road closure alert: River Road between Aberfeldie and Essendon</li>
+          <li><time>14:08</time> Increased rainfall intensity returned to elevated threshold</li>
+          <li><time>14:04</time> Pump station check requested for low-lying drainage zone</li>
+          <li><time>13:59</time> Community centre shelter capacity confirmed at 72%</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <script>
+    const floodMapImage = document.getElementById("flood-map-image");
+    const floodMapFrames = [
+      "assets/flood-map.png",
+      "assets/flood-map-forecast-3h.png",
+      "assets/flood-map-current-clear.png"
+    ];
+    let floodMapFrame = 0;
+
+    setInterval(() => {
+      floodMapFrame = (floodMapFrame + 1) % floodMapFrames.length;
+      floodMapImage.src = floodMapFrames[floodMapFrame];
+    }, 1500);
+
+    const feedList = document.querySelector(".feed-list");
+    const feedMessages = [
+      "Sensor S-011: Flemington Bridge level rose another 0.1m",
+      "Dispatch update: SES crew ETA confirmed for Flemington Bridge",
+      "Rain gauge S-007: intensity increased across upstream catchment",
+      "Road closure watch: low bridge access under review",
+      "Pump station S-004: flow pressure returned to elevated threshold",
+      "Community centre capacity updated after new shelter intake",
+      "Sensor S-003: rapid level change confirmed by secondary reading",
+      "Drainage alert: debris risk reported near Riverside Rd"
+    ];
+    let feedMessageIndex = 0;
+
+    const formatFeedTime = (date) => {
+      return date.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+    };
+
+    const initializeFeedTimes = () => {
+      const now = Date.now();
+
+      [...feedList.querySelectorAll("li")].forEach((item, index) => {
+        const timestamp = now - (index * 5 * 60 * 1000);
+
+        item.dataset.timestamp = timestamp;
+        item.querySelector("time").textContent = formatFeedTime(new Date(timestamp));
+      });
+    };
+
+    const sortFeedByTime = () => {
+      const feedItems = [...feedList.querySelectorAll("li")];
+
+      feedItems
+        .sort((a, b) => {
+          return Number(b.dataset.timestamp) - Number(a.dataset.timestamp);
+        })
+        .forEach((item) => feedList.append(item));
+    };
+
+    initializeFeedTimes();
+    sortFeedByTime();
+
+    setInterval(() => {
+      const item = document.createElement("li");
+      const time = document.createElement("time");
+      const message = document.createTextNode(feedMessages[feedMessageIndex]);
+      const timestamp = Date.now();
+
+      time.textContent = formatFeedTime(new Date(timestamp));
+      item.dataset.timestamp = timestamp;
+      item.className = "new-feed-item";
+      item.append(time, message);
+      feedList.prepend(item);
+      sortFeedByTime();
+
+      if (feedList.children.length > 6) {
+        feedList.lastElementChild.remove();
+      }
+
+      feedMessageIndex = (feedMessageIndex + 1) % feedMessages.length;
+      setTimeout(() => item.classList.remove("new-feed-item"), 900);
+    }, 3000);
+  </script>
+</body>
+</html>

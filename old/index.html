@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SES Flood Notification System Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>SES Flood Notification System</h1>
+  </header>
+
+  <main>
+    <section class="summary-strip" aria-label="Current flood alert summary">
+      <article class="summary-item severe">
+        <div class="summary-icon">!</div>
+        <div>
+          <p class="label">Alert Level</p>
+          <strong>Severe</strong>
+          <span>Last updated: 11th May 2026, 14:23</span>
+        </div>
+      </article>
+
+      <article class="summary-item">
+        <div class="summary-icon slate">↗</div>
+        <div>
+          <p class="label">Primary Direction</p>
+          <strong>North-East</strong>
+        </div>
+      </article>
+
+      <article class="summary-item">
+        <div class="summary-icon orange">⌖</div>
+        <div>
+          <p class="label">Highest Priority</p>
+          <strong>Flemington Bridge</strong>
+        </div>
+      </article>
+
+      <article class="summary-item">
+        <div class="summary-icon blue">♟</div>
+        <div>
+          <p class="label">Recommended Action</p>
+          <strong>Dispatch SES team</strong>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel map-panel">
+        <h2>Flood Situation Map (Maribyrnong Area)</h2>
+        <div class="map-content">
+          <div class="map-stage flood-map-stage" aria-label="Flood situation map with priority markers">
+            <div class="map-image-layer">
+              <img src="flood-map.png" alt="Flood warning topographic map" class="flood-map-image">
+
+              <button class="priority-marker marker-p1 severe" type="button">
+                <span class="marker-pin">1</span>
+                <span class="marker-card">
+                  <strong>Flemington Bridge</strong>
+                  <small>Severe · 2.8m · Rising Fast</small>
+                </span>
+              </button>
+
+              <button class="priority-marker marker-p2 high" type="button">
+                <span class="marker-pin">2</span>
+                <span class="marker-card">
+                  <strong>Upstream Park</strong>
+                  <small>High · 2.2m · Rising</small>
+                </span>
+              </button>
+
+              <button class="priority-marker marker-p3 moderate" type="button">
+                <span class="marker-pin">3</span>
+                <span class="marker-card">
+                  <strong>Riverside Rd</strong>
+                  <small>Moderate · 1.7m · Stable</small>
+                </span>
+              </button>
+
+              <button class="priority-marker marker-p4 low" type="button">
+                <span class="marker-pin">4</span>
+                <span class="marker-card">
+                  <strong>Maribyrnong River</strong>
+                  <small>Low · 1.3m · Falling</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="map-filter" aria-label="Flood warning map filter">
+            <h3>Map Filter</h3>
+
+            <div class="filter-group">
+              <p>Warning Layers</p>
+              <label><input type="checkbox" checked> Flood warning zones</label>
+              <label><input type="checkbox" checked> River level sensors</label>
+              <label><input type="checkbox" checked> Road closure risk</label>
+              <label><input type="checkbox"> Evacuation routes</label>
+            </div>
+
+            <div class="filter-group">
+              <p>Severity</p>
+              <div class="filter-pills">
+                <button type="button" class="pill severe">Severe</button>
+                <button type="button" class="pill high">High</button>
+                <button type="button" class="pill moderate">Moderate</button>
+                <button type="button" class="pill low">Low</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <p>Forecast Window</p>
+              <select aria-label="Forecast window">
+                <option>Next 1 hour</option>
+                <option selected>Next 3 hours</option>
+                <option>Next 6 hours</option>
+                <option>Next 12 hours</option>
+              </select>
+            </div>
+
+            <div class="forecast-card">
+              <p>Flooding Prediction</p>
+              <strong>Likely to spread north-east</strong>
+              <span>Expected peak near Flemington Bridge in 45-60 min. Upstream Park remains high risk if rainfall continues.</span>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <article class="panel priority-panel">
+        <h2>Priority Alert List</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Area</th>
+              <th>Severity</th>
+              <th>Water Level</th>
+              <th>Trend</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Flemington Bridge</td>
+              <td><span class="badge severe">Severe</span></td>
+              <td>2.8m</td>
+              <td>Rising Fast</td>
+              <td><button type="button" class="small-button">Dispatch</button></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Upstream Park</td>
+              <td><span class="badge high">High</span></td>
+              <td>2.2m</td>
+              <td>Rising</td>
+              <td><button type="button" class="small-button">Monitor</button></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Riverside Rd</td>
+              <td><span class="badge moderate">Moderate</span></td>
+              <td>1.7m</td>
+              <td>Stable</td>
+              <td><button type="button" class="small-button">Monitor</button></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Maribyrnong River</td>
+              <td><span class="badge low">Low</span></td>
+              <td>1.3m</td>
+              <td>Falling</td>
+              <td><button type="button" class="small-button">Monitor</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="panel details-panel">
+        <h2>Selected Area Details <span>(Click on area or select from list)</span></h2>
+        <div class="details-card">
+          <h3>Flemington Bridge</h3>
+          <div class="metrics">
+            <div>
+              <p class="metric-label">Current Water Level</p>
+              <strong>2.8m</strong>
+            </div>
+            <div>
+              <p class="metric-label">Level 30min Ago</p>
+              <strong>2.2m</strong>
+            </div>
+            <div>
+              <p class="metric-label">Rise Rate</p>
+              <strong class="danger">+0.6m / 30min</strong>
+            </div>
+            <div>
+              <p class="metric-label">Trend</p>
+              <strong class="danger">Rising Fast</strong>
+            </div>
+            <div>
+              <p class="metric-label">Est. Time to Danger Level</p>
+              <strong>~45 min</strong>
+            </div>
+            <div>
+              <p class="metric-label">Nearest Shelter</p>
+              <strong>Community Centre, 2.3km</strong>
+            </div>
+            <div>
+              <p class="metric-label">Sensor Reliability</p>
+              <strong class="safe">98%</strong>
+            </div>
+            <div>
+              <p class="metric-label">Suggested Action</p>
+              <button type="button" class="dispatch-button">Dispatch Team Now</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel feed-panel">
+        <h2>Sensor Alert Feed <span>(Latest)</span></h2>
+        <div class="feed-list">
+          <div><strong>14:20</strong> Sensor S-003: Water level increased 0.3m in 10 minutes (Flemington Bridge)</div>
+          <div><strong>14:15</strong> Rapid water rise detected upstream (Moonee Ponds)</div>
+          <div><strong>14:12</strong> Road closure alert: River Road between Aberfeldie and Essendon</div>
+          <div><strong>14:08</strong> Increased rainfall intensity returned to elevated threshold</div>
+          <div><strong>14:04</strong> Pump station check requested for low-lying drainage zone</div>
+          <div><strong>13:59</strong> Community centre shelter capacity confirmed at 72%</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
